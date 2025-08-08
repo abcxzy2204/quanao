@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Menu Layout</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-center {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-list {
+            list-style: none;
+            display: flex;
+            flex-direction: row;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .menu-list a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .menu-list a:hover {
+            color: #667eea;
+        }
+
+        .auth-menu {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: nowrap;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-direction: row;
+        }
+
+        .navbar-right .menu-list {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: nowrap;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-direction: row;
+        }
+
+        .navbar-right .menu-list li {
+            display: flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .user-info-desktop {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap;
+        }
+
+        .logo img {
+            height: 60px;
+        }
+
+        .main-content {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .test-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-left"> 
+                <div class="logo">
+                    <a href="#">
+                        <img src="thumb/logo.png" alt="Logo" style="height:60px;">
+                    </a>
+                </div>
+            </div>
+            
+            <div class="navbar-center">
+                <nav class="menu-desktop">
+                    <ul class="menu-list">
+                        <li><a href="#">Trang Chủ</a></li>
+                        <li><a href="#">Giới thiệu</a></li>
+                        <li><a href="#">Quần Áo</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="navbar-right">
+                <ul class="menu-list auth-menu">
+                    <li class="user-info-desktop"><a href="#">Tài Khoản</a></li>
+                    <li class="user-info-desktop"><a href="#">Đăng Ký</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="test-section">
+            <h1>Test Menu Layout</h1>
+            <p>Kiểm tra xem "Tài Khoản" và "Đăng Ký" có hiển thị cùng một hàng không</p>
+            <p>Nếu chúng hiển thị cùng một hàng, CSS đã hoạt động đúng!</p>
+        </div>
+    </div>
+</body>
+</html> 

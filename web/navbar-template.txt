@@ -1,0 +1,138 @@
+<!-- Template cho navbar với cart ra ngoài cùng -->
+<header class="navbar">
+    <div class="navbar-container">
+        <div class="navbar-left">
+            <div class="logo">
+                <a href="<%= request.getContextPath() %>/home">
+                    <img src="<%= request.getContextPath() %>/thumb/logo.png" alt="Logo" style="height:60px;">
+                </a>
+            </div>
+        </div>
+        <div class="navbar-center">
+            <nav class="menu">
+                <ul class="menu-list">
+                    <li><a href="<%= request.getContextPath() %>/home">Trang Chủ</a></li>
+                    <li><a href="<%= request.getContextPath() %>/gioithieu.jsp">Giới thiệu</a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropbtn">Quần Áo <i class="fas fa-caret-down"></i></a>
+                        <div class="dropdown-content">
+                            <a href="<%= request.getContextPath() %>/aothun">Áo thun</a>
+                            <a href="<%= request.getContextPath() %>/aokhoac">Áo Khoác</a>
+                            <a href="<%= request.getContextPath() %>/quan">Quần</a>
+                        </div>
+                    </li>
+                    <li class="search">
+                        <input type="text" placeholder="Tìm kiếm sản phẩm...">
+                        <button><i class="fas fa-search" style="color: white;"></i></button>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <div class="navbar-right">
+            <ul class="menu-list auth-menu">
+                <c:choose>
+                    <c:when test="${not empty sessionScope.loggedInUser}">
+                        <li class="user-info">
+                            <i class="fas fa-user-circle"></i>
+                            <span>Chào, ${sessionScope.fullName != null && sessionScope.fullName != '' ? sessionScope.fullName : sessionScope.loggedInUser}!</span>
+                            <a href="<%= request.getContextPath() %>/user-orders">
+                                <i class="fas fa-shopping-bag"></i> Đơn hàng của tôi
+                            </a>
+                            <a href="<%= request.getContextPath() %>/LogoutServlet">Đăng xuất</a>
+                        </li>
+                    </c:when>
+                    <c:otherwise>
+                        <li><a href="<%= request.getContextPath() %>/taikhoan.jsp">Tài Khoản</a></li>
+                        <li><a href="<%= request.getContextPath() %>/dangky.jsp">Đăng Ký</a></li>
+                    </c:otherwise>
+                </c:choose>
+            </ul>
+        </div>
+
+        <div class="navbar-cart">
+            <div class="cart">
+                <a href="javascript:void(0);" title="Giỏ hàng" onclick="toggleCartPanel()">
+                    <i class="fas fa-shopping-cart cart-icon"></i>
+                    <span class="cart-count">
+                        <c:choose>
+                            <c:when test="${not empty sessionScope.cart}">
+                                <c:set var="total" value="0"/>
+                                <c:forEach var="entry" items="${sessionScope.cart}">
+                                    <c:set var="total" value="${total + entry.value}"/>
+                                </c:forEach>
+                                ${total}
+                            </c:when>
+                            <c:otherwise>0</c:otherwise>
+                        </c:choose>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- CSS cần thêm -->
+<style>
+/* Navbar Cart Container */
+.navbar-cart {
+    display: flex;
+    align-items: center;
+    margin-left: 20px;
+}
+
+/* User Info Styles */
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+}
+
+.user-info .fas {
+    color: #667eea;
+    font-size: 1.2em;
+}
+
+.user-info span {
+    color: #333;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.user-info a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 500;
+    padding: 5px 10px;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+    white-space: nowrap;
+}
+
+.user-info a:hover {
+    background: linear-gradient(45deg, #667eea, #764ba2);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar-cart {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        gap: 5px;
+        text-align: center;
+    }
+    
+    .user-info span {
+        margin-right: 0;
+        margin-bottom: 5px;
+    }
+}
+</style> 
